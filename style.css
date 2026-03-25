@@ -1,0 +1,61 @@
+/* Klicks - Retro Computing Custom CSS */
+
+/* Global Scrollbar overrides for retro feel */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 12px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #e8e2d1; /* brand-surfaceHighest */
+  border-left: 1px solid rgba(183, 178, 161, 0.3); /* outlineVariant / 30% */
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #5f5e5e; /* brand-primary */
+  border: 2px solid #e8e2d1;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #353327; /* brand-onSurface */
+}
+
+/* CRT Scanline effect */
+.scanlines {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0) 50%,
+    rgba(26, 26, 26, 0.05) 50%,
+    rgba(26, 26, 26, 0.05)
+  );
+  background-size: 100% 4px;
+}
+
+/* Base text rendering adjustments for monospace fonts */
+body {
+  -webkit-font-smoothing: none;
+  text-rendering: optimizeSpeed;
+}
+
+/* Segmented Progress Bar Utilities */
+.progress-segment {
+  clip-path: polygon(0 0, 95% 0, 100% 100%, 5% 100%);
+  margin-right: 2px;
+}
+
+/* Custom Selection styling logic is handled by Tailwind selection: modifier in HTML */
+
+/* Block cursor blink animation for vintage inputs */
+@keyframes blink {
+  0%, 49.9% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.vintage-cursor::after {
+  content: '█';
+  animation: blink 1s step-end infinite;
+  color: #875400; /* brand-tertiary */
+  margin-left: 2px;
+}
+
+/* Ensure no border radius globally as requested in spec */
+* {
+  border-radius: 0px !important;
+}

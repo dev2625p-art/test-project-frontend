@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klicks | P2P Transfer</title>
+  
+  <!-- Add Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              surface: '#fef9f1',
+              surfaceDim: '#e0dac6',
+              surfaceLowest: '#ffffff',
+              surfaceLow: '#f8f3e9',
+              surfaceContainer: '#f3ede1',
+              surfaceHigh: '#eee8d9',
+              surfaceHighest: '#e8e2d1',
+              primary: '#5f5e5e',
+              primaryFixed: '#e5e2e1',
+              secondary: '#566434',
+              secondaryDim: '#4a5829',
+              secondaryContainer: '#d8eaad',
+              tertiary: '#875400',
+              tertiaryFixed: '#feaa35',
+              onSurface: '#353327',
+              inverseSurface: '#0f0e0a',
+              outlineVariant: '#b7b2a1'
+            }
+          },
+          fontFamily: {
+            mono: ['"Space Mono"', 'monospace'],
+            display: ['"Press Start 2P"', 'cursive'],
+          },
+          letterSpacing: {
+            tightest: '-.02em',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-brand-surfaceDim text-brand-onSurface font-mono min-h-screen relative overflow-x-hidden selection:bg-brand-tertiary selection:text-white">
+  
+  <!-- Scanline Overlay via CSS -->
+  <div class="scanlines pointer-events-none fixed inset-0 z-50"></div>
+
+  <!-- Global Application Shell -->
+  <div class="max-w-6xl mx-auto p-4 md:p-8 flex flex-col gap-8 min-h-screen z-10 relative">
+
+    <!-- Header Terminal Style -->
+    <header class="bg-brand-inverseSurface text-brand-tertiaryFixed p-4 flex justify-between items-center shadow-[4px_4px_0px_#b7b2a1]">
+      <h1 class="font-display text-sm md:text-xl uppercase tracking-widest flex items-center gap-2">
+        <span class="text-brand-primaryFixed">A:\></span> KLICKS.EXE
+        <span class="animate-pulse w-3 h-6 bg-brand-tertiaryFixed inline-block"></span>
+      </h1>
+      <div class="text-xs uppercase font-bold tracking-tightest">
+        v1.0.0 [P2P Protocol]
+      </div>
+    </header>
+
+    <!-- Main View Controller -->
+    <main id="app-content" class="flex-grow flex flex-col gap-6">
+
+      <!-- View 1: Landing / Create & Join -->
+      <div id="view-landing" class="grid grid-cols-1 md:grid-cols-2 gap-8 h-full items-start">
+        
+        <!-- Create Room Disk -->
+        <div class="bg-brand-surface flex flex-col items-stretch relative min-h-[400px] shadow-[8px_8px_0px_#c7c2b0]">
+          <!-- Metal Shutter (Top Left) -->
+          <div class="absolute top-0 left-8 w-24 h-12 bg-brand-primaryFixed border-b-[8px] border-r-[8px] border-brand-outlineVariant/30"></div>
+          
+          <div class="p-8 mt-16 flex-grow flex flex-col justify-center">
+            <h2 class="font-display text-lg mb-4 text-brand-primary uppercase">Host Session</h2>
+            <p class="mb-8 text-sm tracking-tightest leading-relaxed">Initiate a secure peer-to-peer data tunnel. Absolute zero server retention. E2E DTLS encryption standard.</p>
+            
+            <button id="btn-create-room" class="bg-brand-secondary text-brand-surfaceLowest font-bold uppercase tracking-widest py-4 px-6 relative hover:bg-brand-secondaryDim transition-none active:bg-brand-secondary active:translate-y-1 active:shadow-none shadow-[4px_4px_0px_#4a5829]">
+              Generate Room Code
+            </button>
+          </div>
+          
+          <!-- Label Section -->
+          <div class="bg-brand-surfaceLowest p-4 flex justify-between items-end border-t border-brand-outlineVariant/15">
+            <div>
+              <div class="text-[0.6875rem] uppercase tracking-[0.1rem] text-brand-primary font-bold">Operation</div>
+              <div class="text-sm font-bold uppercase">Create.BIN</div>
+            </div>
+            <div class="w-4 h-4 rounded-none bg-brand-tertiary"></div>
+          </div>
+        </div>
+
+        <!-- Join Room Disk -->
+        <div class="bg-brand-surface flex flex-col items-stretch relative min-h-[400px] shadow-[8px_8px_0px_#c7c2b0]">
+          <div class="absolute top-0 right-8 w-24 h-12 bg-brand-primaryFixed border-b-[8px] border-l-[8px] border-brand-outlineVariant/30"></div>
+
+          <div class="p-8 mt-16 flex-grow flex flex-col justify-center">
+            <h2 class="font-display text-lg mb-4 text-brand-primary uppercase">Join Session</h2>
+            
+            <div class="bg-brand-surfaceHighest p-4 mb-6 relative">
+              <label for="room-code-input" class="text-[0.6875rem] font-bold uppercase mb-2 block tracking-[0.1rem]">Target Room ID</label>
+              <div class="flex items-center">
+                <span class="text-brand-tertiary mr-2 font-display">></span>
+                <input type="text" id="room-code-input" placeholder="XXX-XXX" class="bg-transparent border-none outline-none w-full font-display text-sm uppercase placeholder-brand-primary/50 text-brand-onSurface uppercase">
+                <!-- Blinking bar cursor via CSS on focus simulated via JS later -->
+              </div>
+              <div class="absolute bottom-0 left-0 h-1 bg-brand-tertiary w-full origin-left scale-x-0 transition-transform duration-0 group-focus-within:scale-x-100"></div>
+            </div>
+            
+            <button id="btn-join-room" class="bg-brand-secondary text-brand-surfaceLowest font-bold uppercase tracking-widest py-4 px-6 relative hover:bg-brand-secondaryDim transition-none active:bg-brand-secondary active:translate-y-1 active:shadow-none shadow-[4px_4px_0px_#4a5829]">
+              Connect Uplink
+            </button>
+          </div>
+          
+          <!-- Label Section -->
+          <div class="bg-brand-surfaceLowest p-4 flex justify-between items-end border-t border-brand-outlineVariant/15">
+            <div>
+              <div class="text-[0.6875rem] uppercase tracking-[0.1rem] text-brand-primary font-bold">Operation</div>
+              <div class="text-sm font-bold uppercase">Join.BIN</div>
+            </div>
+            <div class="w-4 h-4 rounded-none bg-brand-primary"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- View 2: Waiting for Peer (QR Code & Link) -->
+      <div id="view-waiting" class="hidden h-full flex items-center justify-center">
+        <div class="bg-brand-surface w-full max-w-2xl shadow-[8px_8px_0px_#c7c2b0] flex flex-col">
+          <div class="bg-brand-surfaceContainerHigh p-2 flex justify-between">
+            <span class="font-display text-xs">STATUS: LISTENING</span>
+            <span class="text-xs">Port 3000</span>
+          </div>
+          
+          <div class="p-8 md:p-12 flex flex-col md:flex-row gap-8 items-center md:items-start">
+            <div id="qr-container" class="bg-brand-surfaceLowest p-4 shadow-[4px_4px_0px_#b7b2a1] shrink-0 border border-brand-outlineVariant/15">
+              <!-- QR canvas goes here -->
+              <div class="w-48 h-48 bg-brand-surfaceContainerHighest flex items-center justify-center text-brand-primary text-xs uppercase text-center border-2 border-dashed border-brand-outlineVariant">
+                [QR GENERATING]
+              </div>
+            </div>
+            
+            <div class="flex-grow flex flex-col gap-6">
+              <div>
+                <div class="text-[0.6875rem] uppercase tracking-[0.1rem] text-brand-primary font-bold mb-1">Access Token</div>
+                <div class="font-display text-2xl text-brand-tertiary tracking-widest uppercase" id="display-room-code">###-###</div>
+              </div>
+              
+              <div>
+                <div class="text-[0.6875rem] uppercase tracking-[0.1rem] text-brand-primary font-bold mb-1">Direct Link</div>
+                <div class="bg-brand-surfaceHighest p-3 flex justify-between items-center group cursor-pointer active:bg-brand-surfaceContainerHigh">
+                  <span class="text-sm truncate mr-4 italic text-brand-onSurface/80" id="display-room-link">https://...</span>
+                  <span class="text-brand-tertiary text-xs uppercase font-bold group-hover:underline">Copy</span>
+                </div>
+              </div>
+
+              <div class="mt-auto h-2 flex gap-1">
+                <div class="flex-1 bg-brand-secondary animate-pulse" style="animation-duration: 2s; animation-timing-function: steps(2);"></div>
+                <div class="flex-1 bg-brand-secondaryContainer"></div>
+                <div class="flex-1 bg-brand-secondaryContainer"></div>
+                <div class="flex-1 bg-brand-secondaryContainer"></div>
+              </div>
+            </div>
+          </div>
+          <div class="bg-brand-surfaceLowest p-4 flex justify-between items-center border-t border-brand-outlineVariant/15">
+            <span class="text-[0.6875rem] uppercase font-bold text-brand-primary">Awaiting incoming connection...</span>
+            <button id="btn-cancel-room" class="text-xs uppercase hover:underline text-brand-tertiary font-bold">Abort</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- View 3: Connected Workspace -->
+      <div id="view-workspace" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Left Column: File Drop & Progress -->
+        <div class="lg:col-span-8 flex flex-col gap-6">
+          
+          <!-- File Drop Zone -->
+          <div id="drop-zone" class="bg-brand-surface min-h-[300px] border-4 border-dashed border-brand-outlineVariant/50 flex flex-col items-center justify-center p-8 transition-colors duration-0 hover:bg-brand-surfaceContainerLow cursor-pointer relative group">
+            <div class="absolute inset-0 bg-brand-tertiary/5 hidden group-[.dropping]:block"></div>
+            <div class="font-display text-4xl mb-4 text-brand-primary/50 group-hover:text-brand-tertiary transition-none">↓</div>
+            <h3 class="font-bold uppercase tracking-widest text-lg text-center mb-2">Drop Target</h3>
+            <p class="text-sm text-center text-brand-primary tracking-tightest">Insert binary payload here or click to mount file system.</p>
+            <input type="file" id="file-input" class="hidden" multiple>
+          </div>
+
+          <!-- Transfer Progress Board -->
+          <div class="bg-brand-inverseSurface p-6 shadow-[4px_4px_0px_#b7b2a1]">
+            <h3 class="text-brand-tertiaryFixed font-display text-xs mb-6 uppercase border-b border-brand-onSurface/20 pb-2">Active Transfer Stream</h3>
+            
+            <div id="transfer-list" class="flex flex-col gap-4 text-brand-surfaceLowest">
+              
+              <!-- Placeholder Empty State -->
+              <div class="text-xs text-brand-primaryFixed text-center py-4 font-mono uppercase tracking-widest">
+                [ NO ACTIVE TRANSFERS ]
+              </div>
+
+              <!-- Example Transfer Item (will be injected by JS) -->
+              <!-- 
+              <div class="flex flex-col gap-2">
+                <div class="flex justify-between items-end text-xs font-bold uppercase tracking-widest">
+                  <span class="truncate pr-4 text-brand-primaryFixed">document_final_v2.pdf</span>
+                  <span class="text-brand-secondaryContainer">45%</span>
+                </div>
+                <div class="h-3 w-full bg-brand-surface/20 flex gap-1 p-0.5">
+                  <div class="bg-brand-secondary h-full flex-1"></div>
+                  <div class="bg-brand-secondary h-full flex-1"></div>
+                  <div class="bg-brand-secondary h-full flex-1"></div>
+                  <div class="bg-transparent h-full flex-1"></div>
+                  <div class="bg-transparent h-full flex-1"></div>
+                  <div class="bg-transparent h-full flex-1"></div>
+                </div>
+              </div> 
+              -->
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Text Exchange & Status -->
+        <div class="lg:col-span-4 flex flex-col gap-6 h-[calc(100vh-12rem)] min-h-[500px]">
+          
+          <div class="bg-brand-surface flex flex-col h-full shadow-[8px_8px_0px_#c7c2b0]">
+            <!-- Status Header -->
+            <div class="bg-brand-surfaceContainerHighest p-3 flex justify-between items-center border-b border-brand-outlineVariant/15">
+              <span class="text-xs font-bold uppercase tracking-[0.1rem]">Sys_Comms</span>
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 bg-brand-secondary animate-pulse" style="animation-duration: 1s; animation-timing-function: steps(2);"></span>
+                <span class="text-[0.6875rem] uppercase text-brand-secondary font-bold">PTP_LINK_UP</span>
+              </div>
+            </div>
+
+            <!-- Chat Log -->
+            <div id="chat-log" class="flex-grow overflow-y-auto p-4 flex flex-col gap-4 font-mono text-sm leading-relaxed custom-scrollbar bg-brand-surfaceLowest">
+              <div class="text-brand-primary text-xs italic">System: Encrypted tunnel established.</div>
+              <!-- Chat items go here -->
+            </div>
+
+            <!-- Chat Input -->
+            <div class="bg-brand-surfaceContainer p-3 flex flex-col border-t border-brand-outlineVariant/15">
+              <textarea id="chat-input" rows="3" placeholder="> Enter payload..." class="bg-brand-surfaceHighest w-full outline-none resize-none p-3 text-sm font-mono placeholder-brand-primary/50 text-brand-onSurface uppercase border border-transparent focus:border-brand-tertiary/50 transition-none"></textarea>
+              <div class="flex justify-between items-center mt-3">
+                <span class="text-[0.6875rem] text-brand-primary uppercase">EOF</span>
+                <button id="btn-send-text" class="bg-brand-inverseSurface text-brand-tertiaryFixed hover:bg-black font-display text-[0.6rem] px-4 py-2 hover:-translate-y-0.5 transition-none uppercase">Transmit↵</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  
+  <!-- Application Logic -->
+  <script src="ui.js"></script>
+  <script src="qr.js"></script>
+  <script src="app.js"></script>
+  <script src="clipboard.js"></script>
+  <script src="file-handler.js"></script>
+</body>
+</html>
